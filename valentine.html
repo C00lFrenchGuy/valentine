@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>💌 Valentine ?</title>
+  <style>
+    :root { --bg1:#ffdde1; --bg2:#ee9ca7; }
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      color:#2b2b2b;
+    }
+    .card{
+      width:min(520px, 92vw);
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.12);
+      text-align:center;
+      backdrop-filter: blur(8px);
+    }
+    h1{ margin: 0 0 10px; font-size: 1.7rem; }
+    p{ margin: 0 0 18px; opacity:.9; }
+    .buttons{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top: 12px; }
+    button{
+      border:0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 700;
+      transition: transform .15s ease, font-size .15s ease, padding .15s ease, opacity .15s ease;
+      user-select:none;
+    }
+    #yes{
+      background: #22c55e;
+      color: white;
+      font-size: 18px;
+    }
+    #no{
+      background: #ef4444;
+      color: white;
+      font-size: 18px;
+    }
+    .note{ margin-top:14px; font-size: 12px; opacity:.7; }
+    .hearts{ font-size: 26px; letter-spacing: 2px; margin: 10px 0 4px; }
+    .hidden{ display:none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hearts">💖 💘 💝</div>
+    <h1>Veux-tu être ma Valentine ?</h1>
+    <p>(Promis, c’est une demande officielle 😌)</p>
+
+    <div class="buttons" id="actions">
+      <button id="yes">YES 💘</button>
+      <button id="no">NO 😅</button>
+    </div>
+
+    <div id="result" class="hidden">
+      <h1>Yesss ! 🥰💞</h1>
+      <p>Plus que 6 jours !!!!!!!!</p>
+    </div>
+
+    <div class="note">Je t'aime, je t'aime et je t'aime</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn  = document.getElementById("no");
+    const actions = document.getElementById("actions");
+    const result  = document.getElementById("result");
+
+    // Tailles de départ
+    let yesScale = 1;
+    let noScale  = 1;
+
+    function applySizes() {
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform  = `scale(${noScale})`;
+      noBtn.style.opacity = Math.max(0.15, noScale); // évite de disparaître trop tôt
+    }
+
+    noBtn.addEventListener("click", () => {
+      // No rétrécit, Yes grossit
+      yesScale = Math.min(2.2, yesScale + 0.15);
+      noScale  = Math.max(0.35, noScale - 0.12);
+      applySizes();
+
+      // Option: si "No" devient minuscule, on le "désactive"
+      if (noScale <= 0.36) {
+        noBtn.disabled = true;
+        noBtn.textContent = "😳";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      actions.classList.add("hidden");
+      result.classList.remove("hidden");
+      // Petite confetti simple (emoji) :
+      document.querySelector(".hearts").textContent = "🎉 💖 🎉 💘 🎉";
+    });
+
+    applySizes();
+  </script>
+</body>
+</html>
